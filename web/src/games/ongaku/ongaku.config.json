@@ -1,0 +1,101 @@
+{
+    "field": {
+        "width": 1600,
+        "height": 900
+    },
+    "lanes": {
+        "count": 4,
+        "width": 130,
+        "gap": 14,
+        "hitLine": 760,
+        "noteSize": 52
+    },
+    "charting": {
+        "levels": [
+            {
+                "name": "Easy",
+                "grids": ["quarter", "eighth"],
+                "accentOnly": ["eighth"],
+                "minGapBeats": 0.5,
+                "holdBeats": 2
+            },
+            {
+                "name": "Medium",
+                "grids": ["quarter", "eighth", "sixteenth"],
+                "accentOnly": [],
+                "minGapBeats": 0.25,
+                "holdBeats": 1
+            },
+            {
+                "name": "Hard",
+                "grids": ["quarter", "eighth", "sixteenth", "triplet", "other"],
+                "accentOnly": [],
+                "minGapBeats": 0,
+                "holdBeats": 1
+            }
+        ],
+        "snapBeats": 0.04,
+        "togetherBeats": 0.02,
+        "accent": {
+            "tracks": 2,
+            "velocity": 0.8
+        },
+        "minGapMs": 90,
+        "bigJump": 5,
+        "holdMinMs": 250,
+        "holdGapMs": 100
+    },
+    "prep": {
+        "audioTypes": [".wav", ".mp3", ".flac", ".ogg", ".aif", ".aiff", ".m4a", ".opus", ".webm"],
+        "midiTypes": [".mid", ".midi"],
+        "coverTypes": [".png", ".jpg", ".jpeg", ".webp"],
+        "coverSize": 512,
+        "coverQuality": 85,
+        "bitrate": "160k"
+    },
+    "scroll": {
+        "speed": 900,
+        "leadInMs": 2500
+    },
+    "timing": {
+        "perfectMs": 45,
+        "greatMs": 90,
+        "goodMs": 135,
+        "holdGraceMs": 120
+    },
+    "score": {
+        "perfect": 300,
+        "great": 200,
+        "good": 100,
+        "hold": 100
+    },
+    "accuracy": {
+        "perfect": 1,
+        "great": 0.7,
+        "good": 0.4
+    },
+    "grades": [
+        { "grade": "S", "min": 95 },
+        { "grade": "A", "min": 90 },
+        { "grade": "B", "min": 80 },
+        { "grade": "C", "min": 70 },
+        { "grade": "D", "min": 0 }
+    ],
+    "calibration": {
+        "bpm": 100,
+        "beats": 16,
+        "skip": 4,
+        "clickHz": 1200,
+        "clickMs": 40
+    },
+    "ending": {
+        "afterMs": 1500
+    },
+    "effects": {
+        "flashMs": 250,
+        "judgmentMs": 600
+    },
+    "saves": {
+        "key": "ongaku"
+    }
+}

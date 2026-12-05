@@ -1,7 +1,7 @@
 import { SHAPES, squaresOf } from "./pieces";
-import { COLUMNS, KICKS, ROWS } from "./tuning";
+import { COLUMNS, KICKS, ROWS } from "../config";
 
-import type { Cell, Piece, PieceKind } from "./types";
+import type { Cell, Piece, PieceKind } from "../types";
 
 /** A new, empty board: ROWS rows of COLUMNS empty cells. Row 0 is the top. */
 export function createBoard(): Cell[][] {

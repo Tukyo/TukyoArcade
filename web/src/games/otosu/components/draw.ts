@@ -1,21 +1,23 @@
+import "../styles/board.css";
+
+import { prepareCanvas } from "../../../shared/ui/canvas";
+import { element } from "../../../shared/ui/element";
 import { LARGEST, SHAPES, squaresOf } from "./pieces";
-import { ROWS } from "./tuning";
+import { COLUMNS, ROWS } from "../config";
 
-import type { Cell, Piece, PieceKind } from "./types";
+import type { Cell, Piece, PieceKind } from "../types";
 
-/**
- * Gives `canvas` the shape of a `columns` × `rows` grid and a pixel size that matches how big it shows on screen, so
- * squares stay sharp on the TV. Its CSS sets the height; the width follows from the shape. Call it once the canvas is on the page.
- */
-export function prepareCanvas(canvas: HTMLCanvasElement, columns: number, rows: number): void {
-    canvas.style.aspectRatio = `${columns} / ${rows}`;
-    canvas.width = canvas.clientWidth * devicePixelRatio;
-    canvas.height = canvas.clientHeight * devicePixelRatio;
+/** The board's canvas, added to `parent` and sized for the board (COLUMNS × ROWS). `parent` must be on the page. */
+export function createBoardCanvas(parent: HTMLElement): HTMLCanvasElement {
+    const canvas = element("canvas", "otosu-board");
+    parent.append(canvas);
+    prepareCanvas(canvas, COLUMNS, ROWS);
+    return canvas;
 }
 
 /**
  * Paints the board, then where the piece will land (the ghost, faint), then the falling piece itself.
- * Without a piece (game over), just the board. Colors come from otosu.css.
+ * Without a piece (game over), just the board. Colors come from styles/root.css.
  */
 export function drawBoard(canvas: HTMLCanvasElement, board: Cell[][], piece: Piece | undefined, ghost: Piece | undefined): void {
     const context: CanvasRenderingContext2D | null = canvas.getContext("2d");

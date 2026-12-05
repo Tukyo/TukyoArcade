@@ -1,0 +1,28 @@
+/* The side panel (side.ts): a big 蛇, then Score and Length in gold, stacked to the right of the board. */
+.hebi-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+    min-width: 12vw;
+}
+
+.hebi-logo {
+    font-size: 14vh;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--hebi-head);
+    text-shadow: 0 0 4vh var(--hebi-board-glow);
+}
+
+.hebi-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.hebi-value {
+    font-size: 5vh;
+    font-weight: 700;
+    color: var(--hebi-accent);
+}

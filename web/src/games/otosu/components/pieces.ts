@@ -1,4 +1,4 @@
-import type { Piece, PieceKind, Shape, Square } from "./types";
+import type { Piece, PieceKind, Shape, Square } from "../types";
 
 /** Every shape in its starting position, lying flat the way it appears at the top of the board. */
 export const SHAPES: Record<PieceKind, Shape> = {

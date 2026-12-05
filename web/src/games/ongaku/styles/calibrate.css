@@ -1,0 +1,52 @@
+/* Calibration (calibrate.ts): the title, what to do, one dot per click (lit as you press), the status, the controls. */
+.ongaku-calibrate {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3vh;
+    text-align: center;
+}
+
+.ongaku-calibrate-title {
+    font-size: 6vh;
+    font-weight: 800;
+    color: var(--ongaku-accent);
+}
+
+.ongaku-calibrate-text {
+    max-width: 60vw;
+    font-size: 2.8vh;
+    opacity: 0.8;
+}
+
+.ongaku-dots {
+    display: flex;
+    gap: 1.4vh;
+}
+
+.ongaku-dot {
+    width: 2.4vh;
+    height: 2.4vh;
+    border-radius: 50%;
+    background: var(--ongaku-panel);
+    box-shadow: inset 0 0 0 0.25vh var(--ongaku-panel-edge);
+    transition: background 100ms ease;
+}
+
+.ongaku-dot.is-pressed {
+    background: var(--ongaku-accent);
+}
+
+.ongaku-calibrate-status {
+    font-size: 4vh;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ongaku-calibrate-hint {
+    font-size: 2.4vh;
+    opacity: 0.6;
+}

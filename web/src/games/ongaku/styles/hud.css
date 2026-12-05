@@ -1,0 +1,55 @@
+/* The HUD (hud.ts) over the stage: a progress bar along the top edge, the song top left, score and accuracy top right. */
+.ongaku-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ongaku-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.6vh;
+    background: var(--ongaku-accent);
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.ongaku-hud-left,
+.ongaku-hud-right {
+    position: absolute;
+    top: 4vh;
+}
+
+.ongaku-hud-left {
+    left: 4vh;
+}
+
+.ongaku-hud-right {
+    right: 4vh;
+    text-align: right;
+}
+
+.ongaku-hud-title {
+    font-size: 3.6vh;
+    font-weight: 700;
+}
+
+.ongaku-hud-sub {
+    font-size: 2.2vh;
+    opacity: 0.65;
+}
+
+.ongaku-hud-score {
+    font-size: 5vh;
+    font-weight: 800;
+    color: var(--ongaku-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.ongaku-hud-accuracy {
+    font-size: 2.6vh;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+}

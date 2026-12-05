@@ -1,0 +1,73 @@
+{
+    "field": {
+        "width": 1200,
+        "height": 900
+    },
+    "bricks": {
+        "rows": 6,
+        "columns": 10,
+        "height": 36,
+        "gap": 8,
+        "top": 90,
+        "side": 40
+    },
+    "paddle": {
+        "width": 180,
+        "height": 20,
+        "bottom": 50,
+        "speed": 1100,
+        "acceleration": 7000,
+        "spinDegrees": 20
+    },
+    "ball": {
+        "radius": 12,
+        "startSpeed": 520,
+        "speedUp": 1.012,
+        "levelSpeedUp": 1.1,
+        "maxSpeed": 1000,
+        "maxBounceDegrees": 60,
+        "minVerticalShare": 0.3,
+        "serveMinDegrees": 15,
+        "serveMaxDegrees": 30
+    },
+    "lives": 3,
+    "score": {
+        "brick": 10
+    },
+    "frame": {
+        "maxStepMs": 50
+    },
+    "powerups": {
+        "chance": 0.18,
+        "fallSpeed": 240,
+        "width": 72,
+        "height": 28,
+        "durationMs": 15000,
+        "expandFactor": 1.5,
+        "slowFactor": 0.65,
+        "multiSpreadDegrees": 25,
+        "maxLives": 5,
+        "weights": {
+            "expand": 3,
+            "multi": 3,
+            "slow": 2,
+            "laser": 2,
+            "catch": 2,
+            "fire": 1,
+            "life": 1
+        }
+    },
+    "laser": {
+        "speed": 1400,
+        "cooldownMs": 220,
+        "width": 6,
+        "height": 26
+    },
+    "effects": {
+        "particles": 12,
+        "particleSpeed": 320,
+        "particleGravity": 900,
+        "particleLifeMs": 600,
+        "trail": 8
+    }
+}

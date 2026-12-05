@@ -1,0 +1,7 @@
+/* The field canvas (draw.ts): 92% of the screen's height (width follows from its shape), rounded, with a soft aqua frame. */
+.awa-field {
+    display: block;
+    height: 92vh;
+    border-radius: 2vh;
+    box-shadow: 0 0 0 0.35vh var(--awa-frame), 0 0 6vh var(--awa-frame-glow);
+}

@@ -1,0 +1,6 @@
+/* The stage canvas (draw.ts): the full screen height; its width follows from its 16:9 shape (on a 16:9 TV, the whole screen). */
+.ongaku-stage {
+    display: block;
+    height: 100vh;
+    flex-shrink: 0;
+}

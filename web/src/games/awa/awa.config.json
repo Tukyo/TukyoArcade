@@ -1,0 +1,57 @@
+{
+    "field": {
+        "height": 960
+    },
+    "grid": {
+        "columns": 10,
+        "rows": 18,
+        "startRows": 5,
+        "rowsPerLevel": 1,
+        "maxStartRows": 9
+    },
+    "bubble": {
+        "radius": 32,
+        "stick": 0.85
+    },
+    "colors": {
+        "start": 4,
+        "levelsPerColor": 2,
+        "max": 6
+    },
+    "launcher": {
+        "bottom": 80,
+        "dangerLine": 175
+    },
+    "aim": {
+        "maxDegrees": 78,
+        "turnSpeed": 1.8,
+        "turnStart": 0.2,
+        "turnAcceleration": 5
+    },
+    "shot": {
+        "speed": 1500
+    },
+    "guide": {
+        "length": 900,
+        "dotSpacing": 26
+    },
+    "ceiling": {
+        "shotsPerDrop": 8,
+        "minShotsPerDrop": 4
+    },
+    "score": {
+        "pop": 10,
+        "drop": 10,
+        "clear": 500
+    },
+    "effects": {
+        "popMs": 260,
+        "dropGravity": 2600,
+        "motes": 40,
+        "moteSpeed": 35,
+        "messageMs": 1600
+    },
+    "frame": {
+        "maxStepMs": 50
+    }
+}

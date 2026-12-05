@@ -1,0 +1,7 @@
+/* The board canvas (draw.ts): 90% of the screen's height (square), in a gold frame with a soft glow. */
+.hoseki-board {
+    display: block;
+    height: 90vh;
+    border-radius: 2vh;
+    box-shadow: 0 0 0 0.4vh var(--hoseki-frame), 0 0 6vh var(--hoseki-frame-glow);
+}

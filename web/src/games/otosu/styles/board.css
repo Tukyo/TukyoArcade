@@ -1,0 +1,5 @@
+/* The board canvas (draw.ts): 90% of the screen's height; its width follows from the board's shape (COLUMNS : ROWS). */
+.otosu-board {
+    display: block;
+    height: 90vh;
+}

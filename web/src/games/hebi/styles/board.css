@@ -1,0 +1,7 @@
+/* The board canvas (draw.ts): 90% of the screen's height (width follows from COLUMNS : ROWS), rounded, glowing softly. */
+.hebi-board {
+    display: block;
+    height: 90vh;
+    border-radius: var(--hebi-board-radius);
+    box-shadow: 0 0 6vh var(--hebi-board-glow);
+}

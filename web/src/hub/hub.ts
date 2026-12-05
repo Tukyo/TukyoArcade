@@ -1,35 +1,43 @@
+import "./hub.css";
+
+import logo from "../../../android/app/src/main/res/drawable-xxxhdpi/banner.png";
 import { HUB_COLUMNS } from "../config";
 
+import { exit } from "../bridge/bridge";
 import { GAMES } from "../games/games";
 import { onAction } from "../shared/input/input";
+import { element } from "../shared/ui/element";
 
 import type { Game } from "../games/types";
 import type { Action } from "../shared/input/types";
 
-/** The hub: the Tukyo Arcade title and a grid of game tiles. Arrows move, OK starts the focused game. Safe to call again to re-render. */
+/**
+ * The hub: the Tukyo Arcade title and a grid of game tiles. Arrows move, OK starts the focused game, Back closes the app
+ * (back to TTOS; nothing happens in a PC browser). Safe to call again to re-render.
+ */
 export function renderHub(root: HTMLElement): void {
-    const title = document.createElement("h1");
-    title.className = "hub-title";
-    title.textContent = document.title;
+    const hub = element("div", "hub");
+    const title = element("img", "hub-title");
+    title.src = logo;
+    title.alt = document.title;
 
-    const grid = document.createElement("div");
-    grid.className = "grid";
+    const grid = element("div", "hub-grid");
+    grid.style.setProperty("--columns", String(HUB_COLUMNS));
 
-    const tiles: HTMLButtonElement[] = [];
-    for (const game of GAMES) {
-        const tile = document.createElement("button");
-        tile.className = "tile";
-        tile.textContent = game.title;
-        tiles.push(tile);
-        grid.append(tile);
-    }
+    const tiles: HTMLButtonElement[] = GAMES.map(createTile);
+    grid.append(...tiles);
+    hub.append(title, grid);
 
-    root.replaceChildren(title, grid);
+    root.replaceChildren(hub);
 
     let focused = 0;
     tiles[focused]?.focus();
 
     const stop = onAction((action) => {
+        if (action === "back") {
+            exit();
+            return;
+        }
         const game: Game | undefined = GAMES[focused];
         if (action === "select" && game) {
             stop();
@@ -39,6 +47,23 @@ export function renderHub(root: HTMLElement): void {
         focused = move(focused, action, tiles.length);
         tiles[focused]?.focus();
     });
+}
+
+/** A game's tile: its banner (or, without one, the title's first letter on a gradient) with the title under it. */
+function createTile(game: Game): HTMLButtonElement {
+    const tile = element("button", "hub-tile");
+    const art = element("div", "hub-tile-art");
+    if (game.banner) {
+        const banner = element("img", "hub-tile-banner");
+        banner.src = game.banner;
+        banner.alt = "";
+        art.append(banner);
+    } else {
+        art.classList.add("hub-tile-blank");
+        art.textContent = game.title.charAt(0);
+    }
+    tile.append(art, element("span", "hub-tile-title", game.title));
+    return tile;
 }
 
 /**

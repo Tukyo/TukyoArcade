@@ -1,0 +1,27 @@
+/* Game over (over.ts): a dark layer over everything, with a title, the score and what OK / Back do. */
+.okoru-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background: var(--okoru-backdrop);
+}
+
+.okoru-over[hidden] {
+    display: none;
+}
+
+.okoru-over-title {
+    font-size: 10vh;
+    font-weight: 800;
+    color: var(--okoru-logo);
+    text-shadow: 0 0 4vh var(--okoru-logo);
+}
+
+.okoru-over-hint {
+    font-size: 3vh;
+    opacity: 0.8;
+}

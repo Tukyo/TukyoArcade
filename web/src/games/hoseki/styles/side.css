@@ -1,0 +1,33 @@
+/* The side panel (side.ts): a gold 宝石, then Score, Level, Goal and Moves in gold, plus what the buttons do. */
+.hoseki-side {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5vh;
+    min-width: 16vw;
+}
+
+.hoseki-logo {
+    font-size: 12vh;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--hoseki-accent);
+    text-shadow: 0 0 4vh var(--hoseki-frame-glow);
+}
+
+.hoseki-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.hoseki-value {
+    font-size: 5vh;
+    font-weight: 700;
+    color: var(--hoseki-accent);
+}
+
+.hoseki-hint {
+    font-size: 2.5vh;
+    opacity: 0.8;
+}

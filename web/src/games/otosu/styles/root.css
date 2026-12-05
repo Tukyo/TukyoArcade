@@ -1,0 +1,32 @@
+/*
+ * Otosu's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the colors
+ * (canvas painting), so they're only written once. The other style files (board, side, over) style one component each.
+ */
+.otosu {
+    /* One color per piece kind, plus the empty board. */
+    --otosu-I: #ff6b9d;
+    --otosu-O: #ffd166;
+    --otosu-T: #06d6a0;
+    --otosu-S: #7c83fd;
+    --otosu-Z: #ff8c42;
+    --otosu-J: #4cc9f0;
+    --otosu-L: #c77dff;
+    --otosu-empty: #16161d;
+    --otosu-text: #f2f2f2;
+    --otosu-backdrop: rgb(0 0 0 / 75%);
+
+    /* The space between squares, as a share of one square (0.08 = 8%). */
+    --otosu-gap: 0.08;
+    /* How visible the ghost (where the piece will land) is: 0 = invisible, 1 = solid. */
+    --otosu-ghost: 0.25;
+
+    /* The game fills the screen: the board in the middle, the side panel (Next, Score, Level, Lines) to its right. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4vh;
+    color: var(--otosu-text);
+    font-family: system-ui, sans-serif;
+}

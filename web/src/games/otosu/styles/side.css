@@ -1,0 +1,26 @@
+/* The side panel (side.ts): the "Next" box, Score, Level and Lines, stacked to the right of the board. */
+.otosu-side {
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+    min-width: 12vw;
+}
+
+.otosu-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.otosu-value {
+    font-size: 5vh;
+    font-weight: 700;
+}
+
+/* The "Next" box: square, LARGEST × LARGEST squares (draw.ts). */
+.otosu-next {
+    display: block;
+    height: 12vh;
+    margin-top: 1vh;
+}

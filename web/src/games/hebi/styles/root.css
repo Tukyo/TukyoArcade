@@ -1,0 +1,55 @@
+/*
+ * Hebi's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the board's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: a jade garden at night. Deep green checkerboard, a jade snake, a glowing red-orange berry, gold numbers.
+ */
+.hebi {
+    /* The page around the board: a dark green glow in the middle, near-black at the edges. */
+    --hebi-page-center: #0f2a1d;
+    --hebi-page-edge: #050b08;
+
+    /* The board: a two-tone checkerboard, a rounded frame and a soft green glow around it. */
+    --hebi-tile-dark: #12301f;
+    --hebi-tile-light: #163a26;
+    --hebi-board-radius: 2vh;
+    --hebi-board-glow: rgb(63 191 127 / 25%);
+
+    /* The snake: its color fades from the head to the tail (both must be #rrggbb: draw.ts mixes them). */
+    --hebi-head: #a8f5c0;
+    --hebi-tail: #1d7a4c;
+    /* How thick the body is and how big the head is, as a share of one square. */
+    --hebi-body-width: 0.72;
+    --hebi-head-size: 0.86;
+    /* The eyes: size (share of a square), how far forward and how far apart from the head's center. */
+    --hebi-eye: #0a1a11;
+    --hebi-eye-shine: #ffffff;
+    --hebi-eye-size: 0.09;
+    --hebi-eye-forward: 0.14;
+    --hebi-eye-spread: 0.18;
+
+    /* The food: a red-orange berry with a glow and a shine, gently pulsing. */
+    --hebi-food: #ff7a45;
+    --hebi-food-glow: rgb(255 122 69 / 70%);
+    --hebi-food-shine: rgb(255 255 255 / 55%);
+    /* Its size and glow as a share of one square; pulse = how much it grows (0.08 = 8%) and how long one pulse takes. */
+    --hebi-food-size: 0.7;
+    --hebi-food-glow-size: 0.9;
+    --hebi-food-pulse: 0.08;
+    --hebi-food-pulse-ms: 900;
+
+    /* Text: gold numbers, soft white labels. */
+    --hebi-text: #e8f5ec;
+    --hebi-accent: #f2c14e;
+    --hebi-backdrop: rgb(4 12 8 / 82%);
+
+    /* The game fills the screen: the board in the middle, the side panel (蛇, Score, Length) to its right. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    color: var(--hebi-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--hebi-page-center), var(--hebi-page-edge));
+}

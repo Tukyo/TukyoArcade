@@ -1,0 +1,33 @@
+{
+    "board": {
+        "columns": 8,
+        "rows": 8
+    },
+    "level": {
+        "moves": 25,
+        "goal": 1200,
+        "goalGrowth": 1.35
+    },
+    "score": {
+        "gem": 10
+    },
+    "motion": {
+        "swapSpeed": 9,
+        "gravity": 60,
+        "growSpeed": 6,
+        "clearMs": 220
+    },
+    "hint": {
+        "afterMs": 8000
+    },
+    "effects": {
+        "sparks": 6,
+        "sparkSpeed": 4,
+        "sparkLifeMs": 500,
+        "popupMs": 900,
+        "popupRise": 1.2
+    },
+    "frame": {
+        "maxStepMs": 50
+    }
+}

@@ -1,0 +1,39 @@
+/* The side panel (side.ts): neon 起こる, then Score, Level, Lives and running power-ups, plus the OK hint. */
+.okoru-side {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5vh;
+    min-width: 14vw;
+}
+
+.okoru-logo {
+    font-size: 9vh;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--okoru-logo);
+    text-shadow: 0 0 3vh var(--okoru-logo);
+}
+
+.okoru-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.okoru-value {
+    font-size: 5vh;
+    font-weight: 700;
+    color: var(--okoru-accent);
+    text-shadow: 0 0 2vh var(--okoru-accent);
+}
+
+.okoru-powers {
+    font-size: 2.8vh;
+    font-weight: 700;
+}
+
+.okoru-hint {
+    font-size: 2.5vh;
+    opacity: 0.8;
+}

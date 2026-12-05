@@ -1,0 +1,104 @@
+/* The results (results.ts): the song, a huge grade, the big numbers, each judgment's count, "New best!", the controls. */
+.ongaku-results {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+}
+
+.ongaku-result-title {
+    font-size: 5vh;
+    font-weight: 700;
+}
+
+.ongaku-result-sub {
+    font-size: 2.6vh;
+    opacity: 0.65;
+}
+
+.ongaku-grade {
+    font-size: 26vh;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ongaku-accent);
+    text-shadow: 0 0 6vh var(--ongaku-glow);
+}
+
+.ongaku-grade[data-grade="S"] {
+    color: var(--ongaku-perfect);
+}
+
+.ongaku-grade[data-grade="D"] {
+    color: var(--ongaku-miss);
+}
+
+.ongaku-result-numbers {
+    display: flex;
+    gap: 8vh;
+}
+
+.ongaku-figure {
+    text-align: center;
+}
+
+.ongaku-figure-value {
+    font-size: 5vh;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.ongaku-figure-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.ongaku-result-counts {
+    display: flex;
+    gap: 4vh;
+    font-size: 2.6vh;
+}
+
+.ongaku-count {
+    display: flex;
+    gap: 1vh;
+}
+
+.ongaku-count-label {
+    font-weight: 700;
+}
+
+.ongaku-count-perfect .ongaku-count-label {
+    color: var(--ongaku-perfect);
+}
+
+.ongaku-count-great .ongaku-count-label {
+    color: var(--ongaku-great);
+}
+
+.ongaku-count-good .ongaku-count-label {
+    color: var(--ongaku-good);
+}
+
+.ongaku-count-miss .ongaku-count-label {
+    color: var(--ongaku-miss);
+}
+
+.ongaku-new-best {
+    padding: 0.8vh 3vh;
+    border-radius: 99vh;
+    font-size: 3vh;
+    font-weight: 800;
+    color: var(--ongaku-room-edge);
+    background: var(--ongaku-perfect);
+}
+
+.ongaku-result-hint {
+    margin-top: 2vh;
+    font-size: 2.4vh;
+    opacity: 0.6;
+}

@@ -1,0 +1,68 @@
+/*
+ * Okoru's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the field's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: a neon arcade at night. Purple sky, faint pink grid, glassy neon bricks, glowing paddle and ball.
+ */
+.okoru {
+    /* The page around the field: a purple glow in the middle, near-black at the edges. */
+    --okoru-page-center: #1d0830;
+    --okoru-page-edge: #07020c;
+
+    /* The field: a night-sky gradient with a faint neon grid (spacing and line width in field units; the field is 1200 wide). */
+    --okoru-sky-top: #12061f;
+    --okoru-sky-bottom: #2b0a3d;
+    --okoru-grid: rgb(255 46 136 / 8%);
+    --okoru-grid-spacing: 60;
+    --okoru-grid-width: 2;
+    /* The field's neon frame. */
+    --okoru-frame: rgb(255 46 136 / 55%);
+    --okoru-frame-glow: rgb(255 46 136 / 30%);
+
+    /* One neon color per brick row, top to bottom (one for each of bricks.rows in okoru.config.json). */
+    --okoru-row-0: #ff2e88;
+    --okoru-row-1: #ff7a1a;
+    --okoru-row-2: #ffe14d;
+    --okoru-row-3: #2bff9e;
+    --okoru-row-4: #29d9ff;
+    --okoru-row-5: #8f6bff;
+    /* The glassy shine over each brick's top part, and the corner rounding (field units). */
+    --okoru-brick-shine: rgb(255 255 255 / 22%);
+    --okoru-radius: 6;
+
+    /* Paddle and ball (the paddle turns green with Catch, the ball orange with Fire), laser shots. */
+    --okoru-paddle: #29d9ff;
+    --okoru-catch: #2bff9e;
+    --okoru-ball: #ffffff;
+    --okoru-fire: #ff7a1a;
+    --okoru-laser: #ff2e88;
+    /* How far the neon glow spreads (field units), and the size of brick-break particles. */
+    --okoru-glow: 18;
+    --okoru-particle-size: 8;
+
+    /* Power-up capsules: one color per kind, and the letter's color on them. */
+    --okoru-power-expand: #29d9ff;
+    --okoru-power-multi: #ffe14d;
+    --okoru-power-slow: #8f6bff;
+    --okoru-power-laser: #ff2e88;
+    --okoru-power-catch: #2bff9e;
+    --okoru-power-fire: #ff7a1a;
+    --okoru-power-life: #ffffff;
+    --okoru-capsule-text: #12061f;
+
+    /* Text: the neon pink logo, cyan numbers, soft white labels. */
+    --okoru-logo: #ff2e88;
+    --okoru-accent: #29d9ff;
+    --okoru-text: #f6e9ff;
+    --okoru-backdrop: rgb(10 3 18 / 82%);
+
+    /* The game fills the screen: the field in the middle, the side panel to its right. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    color: var(--okoru-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--okoru-page-center), var(--okoru-page-edge));
+}

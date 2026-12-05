@@ -33,3 +33,14 @@ export interface Round {
     /** True once a new piece no longer fits at the top. */
     over: boolean;
 }
+
+/** The side panel (side.ts): shows the round's "Next" piece, score, level and lines. */
+export interface SidePanel {
+    update(round: Round, level: number): void;
+}
+
+/** The game-over layer (over.ts): hidden while playing, shown with the final score. */
+export interface GameOver {
+    show(score: number): void;
+    hide(): void;
+}

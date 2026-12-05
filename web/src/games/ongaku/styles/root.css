@@ -1,0 +1,70 @@
+/*
+ * Ongaku's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the stage's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: a late-night listening room. Warm charcoal, a turning vinyl record, an equalizer, amber and coral light.
+ * Sizes without a unit are field units (the stage is 1600 × 900).
+ */
+.ongaku {
+    /* The room: warm charcoal in the middle, near-black at the edges; a coral glow that swells with the bass. */
+    --ongaku-room-center: #22171a;
+    --ongaku-room-edge: #060405;
+    --ongaku-glow: rgb(255 111 97 / 35%);
+    --ongaku-glow-fade: rgb(255 111 97 / 0%);
+
+    /* The record behind the lanes: its size, grooves, label, the sheen turning once per spin-ms. */
+    --ongaku-record: #0d0a0b;
+    --ongaku-record-size: 430;
+    --ongaku-groove: rgb(255 255 255 / 5%);
+    --ongaku-sheen: rgb(255 255 255 / 4%);
+    --ongaku-label: #ffb347;
+    --ongaku-spin-ms: 6000;
+
+    /* The equalizer on both sides: bar count, tallest bar, color. */
+    --ongaku-eq: #ffb347;
+    --ongaku-eq-bars: 26;
+    --ongaku-eq-height: 300;
+
+    /* Lanes, left to right (← ↓ ↑ →): each its own color; dark glass behind; a beam fading up from a pressed lane. */
+    --ongaku-lane-0: #ff6f61;
+    --ongaku-lane-1: #2ec4b6;
+    --ongaku-lane-2: #ffc145;
+    --ongaku-lane-3: #a78bfa;
+    --ongaku-lane-glass: rgb(255 255 255 / 4%);
+    --ongaku-beam-fade: rgb(255 255 255 / 0%);
+    --ongaku-hit-line: rgb(255 255 255 / 35%);
+    --ongaku-note-shine: rgb(255 255 255 / 35%);
+
+    /* Judgments: their colors (word and hit flash), the word's size, the combo's size. */
+    --ongaku-perfect: #ffe08a;
+    --ongaku-great: #7ee8c7;
+    --ongaku-good: #8fb8ff;
+    --ongaku-miss: #ff6b6b;
+    --ongaku-judgment-size: 46;
+    --ongaku-combo-size: 110;
+
+    /* Text and panels. */
+    --ongaku-text: #fff4ec;
+    --ongaku-accent: #ffb347;
+    --ongaku-panel: rgb(255 255 255 / 5%);
+    --ongaku-panel-focus: rgb(255 179 71 / 14%);
+    --ongaku-panel-edge: rgb(255 179 71 / 70%);
+
+    /* Ongaku fills the screen; each screen (song select, play, results, calibration) lies inside it. */
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    color: var(--ongaku-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--ongaku-room-center), var(--ongaku-room-edge));
+}
+
+/* "Loading…" while songs or a song's audio load. */
+.ongaku-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4vh;
+    opacity: 0.7;
+}

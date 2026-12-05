@@ -1,0 +1,71 @@
+/*
+ * Kūkan's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the field's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: deep space. A midnight-blue void with soft nebulae and twinkling stars, shaded rocks, a pale ship with an
+ * amber cockpit, amber shots. Sizes without a unit are field units (the field is 1600 × 900).
+ */
+.kukan {
+    /* The void: a midnight blue in the middle, near-black at the edges, with two faint nebulae. */
+    --kukan-page: #02040a;
+    --kukan-space-center: #0d1a3a;
+    --kukan-space-edge: #02040a;
+    --kukan-nebula-1: rgb(64 90 200 / 16%);
+    --kukan-nebula-2: rgb(150 70 160 / 12%);
+    --kukan-nebula-fade: rgb(64 90 200 / 0%);
+
+    /* Stars: color, the nearest stars' size, and one twinkle's length. */
+    --kukan-star: #dfe8ff;
+    --kukan-star-size: 3;
+    --kukan-twinkle-ms: 2400;
+
+    /* Rocks: lit from the top left (light, base, shadow), a dark edge, and craters. */
+    --kukan-rock-light: #a3abbf;
+    --kukan-rock: #5b6478;
+    --kukan-rock-dark: #262b3a;
+    --kukan-rock-edge: rgb(0 0 0 / 40%);
+    --kukan-crater: rgb(20 24 36 / 45%);
+
+    /* The ship: pale hull, amber cockpit, the thruster flame (white-hot core to orange to nothing), the shield ring. */
+    --kukan-hull: #e8eef8;
+    --kukan-hull-edge: #8a96ad;
+    --kukan-cockpit: #ffb347;
+    --kukan-flame-core: #fff3b0;
+    --kukan-flame: #ff9a3c;
+    --kukan-flame-fade: rgb(255 80 40 / 0%);
+    --kukan-shield: #7fd4ff;
+    /* While shielded, the ship blinks: one blink lasts this long. */
+    --kukan-blink-ms: 120;
+
+    /* Shots: amber streaks, as long as the distance they fly in `streak` seconds. */
+    --kukan-bullet: #ffcf6b;
+    --kukan-bullet-width: 5;
+    --kukan-streak: 0.025;
+    /* How far glows spread. */
+    --kukan-glow: 14;
+
+    /* Debris: fire (ship explosions, exhaust), dust (rocks), sparks (hyperspace), and its size. */
+    --kukan-fire: #ffb347;
+    --kukan-dust: #9aa3b8;
+    --kukan-spark: #bfe6ff;
+    --kukan-particle-size: 5;
+
+    /* The wave message in the field. */
+    --kukan-message: #ffcf6b;
+    --kukan-message-size: 72;
+
+    /* Text: pale, with amber numbers. */
+    --kukan-text: #e8eef8;
+    --kukan-accent: #ffcf6b;
+    --kukan-backdrop: rgb(2 4 10 / 80%);
+
+    /* The field fills the screen; the HUD lies over it. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--kukan-text);
+    font-family: system-ui, sans-serif;
+    background: var(--kukan-page);
+}

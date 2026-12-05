@@ -1,0 +1,160 @@
+/*
+ * The song select (select.ts): a header, the song cards, then the calibration card; controls fixed at the bottom.
+ * The whole screen scrolls (not just the list), so a scrolling box never cuts off the focused card's glow. The bottom
+ * padding keeps the last card clear of the controls.
+ */
+.ongaku-select {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6vh 0 14vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.ongaku-select-header {
+    display: flex;
+    align-items: baseline;
+    gap: 3vh;
+    margin-bottom: 4vh;
+}
+
+.ongaku-logo {
+    font-size: 11vh;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ongaku-accent);
+    text-shadow: 0 0 4vh var(--ongaku-glow);
+}
+
+.ongaku-select-title {
+    font-size: 5vh;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* The list doesn't scroll by itself (the whole screen does), so nothing clips the focused card's glow. */
+.ongaku-songs {
+    width: min(70vw, 130vh);
+    display: flex;
+    flex-direction: column;
+    gap: 2vh;
+    padding: 1vh 2vh;
+}
+
+/* A card: a faint panel. Focused: an amber tint, a gold edge, a warm glow, slightly bigger. */
+.ongaku-card {
+    display: flex;
+    align-items: center;
+    gap: 3vh;
+    padding: 2vh;
+    border-radius: 2vh;
+    background: var(--ongaku-panel);
+    box-shadow: inset 0 0 0 0.3vh transparent;
+    transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.ongaku-card.is-focused {
+    background: var(--ongaku-panel-focus);
+    box-shadow: inset 0 0 0 0.3vh var(--ongaku-panel-edge), 0 0 4vh var(--ongaku-glow);
+    transform: scale(1.02);
+}
+
+.ongaku-cover {
+    width: 16vh;
+    height: 16vh;
+    flex-shrink: 0;
+    border-radius: 1.2vh;
+    object-fit: cover;
+}
+
+.ongaku-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7vh;
+    color: var(--ongaku-accent);
+    background: var(--ongaku-record);
+}
+
+.ongaku-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+}
+
+.ongaku-card-title {
+    font-size: 4vh;
+    font-weight: 700;
+}
+
+.ongaku-card-artist {
+    font-size: 2.6vh;
+    opacity: 0.7;
+}
+
+.ongaku-chips {
+    display: flex;
+    gap: 1vh;
+    margin-top: 0.6vh;
+}
+
+.ongaku-chip {
+    padding: 0.5vh 1.6vh;
+    border-radius: 99vh;
+    font-size: 2.2vh;
+    font-weight: 600;
+    background: var(--ongaku-panel);
+    opacity: 0.7;
+}
+
+.ongaku-chip.is-chosen {
+    background: var(--ongaku-accent);
+    color: var(--ongaku-room-edge);
+    opacity: 1;
+}
+
+.ongaku-chip.is-missing {
+    opacity: 0.2;
+}
+
+.ongaku-card-best {
+    font-size: 2.2vh;
+    opacity: 0.6;
+}
+
+.ongaku-card-warning {
+    font-size: 2.2vh;
+    color: var(--ongaku-miss);
+}
+
+.ongaku-empty {
+    padding: 4vh;
+    text-align: center;
+}
+
+.ongaku-empty-title {
+    font-size: 4vh;
+    font-weight: 700;
+    margin-bottom: 1vh;
+}
+
+.ongaku-empty-text {
+    font-size: 2.4vh;
+    opacity: 0.7;
+}
+
+/* The controls stay put at the bottom of the screen while the songs scroll. */
+.ongaku-select-hint {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 4vh;
+    text-align: center;
+    font-size: 2.4vh;
+    opacity: 0.6;
+}

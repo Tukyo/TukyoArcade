@@ -1,0 +1,69 @@
+/*
+ * Hōseki's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the board's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: a jewelry box. Plum velvet tiles, a gold frame, bright faceted gems, gold text.
+ * Sizes marked "share" are a share of one gem square (0.1 = 10%).
+ */
+.hoseki {
+    /* The page around the board: a plum glow in the middle, near-black at the edges. */
+    --hoseki-page-center: #2a1030;
+    --hoseki-page-edge: #0b040e;
+
+    /* The board: velvet tiles in two shades (inset and corner rounding as shares), a gold frame with a soft glow. */
+    --hoseki-tile-a: #2d1739;
+    --hoseki-tile-b: #251230;
+    --hoseki-tile-inset: 0.04;
+    --hoseki-tile-radius: 0.14;
+    --hoseki-frame: #d4a84b;
+    --hoseki-frame-glow: rgb(212 168 75 / 30%);
+
+    /* One color per gem (each also has its own shape in draw.ts). */
+    --hoseki-ruby: #ff3b5c;
+    --hoseki-sapphire: #3b8bff;
+    --hoseki-emerald: #22d38a;
+    --hoseki-topaz: #ff9a2e;
+    --hoseki-amethyst: #b45cff;
+    --hoseki-citrine: #ffe45c;
+    /* A gem's size (share), its glossy shine (fading out toward the far edge) and its thin dark edge. */
+    --hoseki-gem-size: 0.78;
+    --hoseki-shine: rgb(255 255 255 / 75%);
+    --hoseki-shine-fade: rgb(255 255 255 / 0%);
+    --hoseki-edge: rgb(0 0 0 / 30%);
+
+    /* Special gems: Blast glows gold with a ring, Prism glows white with a turning sparkle; glow size as a share. */
+    --hoseki-blast: #ffd36b;
+    --hoseki-prism: #ffffff;
+    --hoseki-glow: 0.35;
+
+    /* The cursor (line width as a share), the picked-up gem's tile, and a hinted swap. They pulse once per pulse-ms. */
+    --hoseki-cursor: #ffd36b;
+    --hoseki-cursor-width: 0.07;
+    --hoseki-selected: rgb(255 211 107 / 22%);
+    --hoseki-hint: rgb(255 255 255 / 25%);
+    --hoseki-pulse-ms: 1200;
+    /* A picked-up gem floats up by lift, and bobs by bob more, once per bob-ms (shares). */
+    --hoseki-lift: 0.06;
+    --hoseki-bob: 0.05;
+    --hoseki-bob-ms: 700;
+
+    /* Sparkles (size as a share) and score pop-ups. */
+    --hoseki-spark-size: 0.12;
+    --hoseki-popup: #ffd36b;
+    --hoseki-popup-outline: rgb(20 6 24 / 85%);
+
+    /* Text: gold logo and numbers, soft white labels. */
+    --hoseki-text: #f7ecff;
+    --hoseki-accent: #ffd36b;
+    --hoseki-backdrop: rgb(12 4 16 / 82%);
+
+    /* The game fills the screen: the board in the middle, the side panel to its right. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    color: var(--hoseki-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--hoseki-page-center), var(--hoseki-page-edge));
+}

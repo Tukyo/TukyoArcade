@@ -1,0 +1,25 @@
+/* Game over (over.ts): a dark layer over everything, with the score and what OK / Back do. */
+.otosu-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background: var(--otosu-backdrop);
+}
+
+.otosu-over[hidden] {
+    display: none;
+}
+
+.otosu-over-title {
+    font-size: 10vh;
+    font-weight: 800;
+}
+
+.otosu-over-hint {
+    font-size: 3vh;
+    opacity: 0.8;
+}

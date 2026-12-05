@@ -18,6 +18,9 @@
     "bundledUi": {
         "host": "appassets.androidplatform.net"
     },
+    "storage": {
+        "file": "arcade"
+    },
     "input": {
         "keys": {
             "ArrowUp": "up",

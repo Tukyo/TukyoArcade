@@ -1,0 +1,27 @@
+/* Game over (over.ts): a dark layer over everything, with an aqua title, the score and what OK / Back do. */
+.awa-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background: var(--awa-backdrop);
+}
+
+.awa-over[hidden] {
+    display: none;
+}
+
+.awa-over-title {
+    font-size: 10vh;
+    font-weight: 800;
+    color: var(--awa-accent);
+    text-shadow: 0 0 4vh var(--awa-frame-glow);
+}
+
+.awa-over-hint {
+    font-size: 3vh;
+    opacity: 0.8;
+}

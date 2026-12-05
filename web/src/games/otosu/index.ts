@@ -1,13 +1,16 @@
-import "./otosu.css";
+import "./styles/root.css";
 
 import { onAction } from "../../shared/input/input";
-import { clearLines, createBoard, dropped, fits, lock, spawn, turned } from "./board";
-import { drawBoard, drawNext, prepareCanvas } from "./draw";
-import { createDealer, LARGEST } from "./pieces";
-import { COLUMNS, FALL, HARD_DROP_POINTS, LINE_SCORES, LINES_PER_LEVEL, ROWS, SOFT_DROP_POINTS } from "./tuning";
+import { element } from "../../shared/ui/element";
+import { clearLines, createBoard, dropped, fits, lock, spawn, turned } from "./components/board";
+import { createBoardCanvas, drawBoard } from "./components/draw";
+import { createOver } from "./components/over";
+import { createDealer } from "./components/pieces";
+import { createSide } from "./components/side";
+import { FALL, HARD_DROP_POINTS, LINE_SCORES, LINES_PER_LEVEL, SOFT_DROP_POINTS } from "./config";
 
 import type { Game } from "../types";
-import type { Piece, PieceKind, Round } from "./types";
+import type { GameOver, Piece, PieceKind, Round, SidePanel } from "./types";
 
 /**
  * Otosu (落とす, "to drop"): the falling-blocks game.
@@ -16,25 +19,11 @@ import type { Piece, PieceKind, Round } from "./types";
 const otosu: Game = {
     title: "Otosu",
     mount(container, exit) {
-        const boardCanvas = element("canvas", "otosu-board");
-        const nextCanvas = element("canvas", "otosu-next");
-        const scoreValue = element("div", "otosu-value");
-        const levelValue = element("div", "otosu-value");
-        const linesValue = element("div", "otosu-value");
-
-        const side = element("div", "otosu-side");
-        side.append(stat("Next", nextCanvas), stat("Score", scoreValue), stat("Level", levelValue), stat("Lines", linesValue));
-
-        const overScore = element("div", "otosu-over-hint");
-        const over = element("div", "otosu-over");
-        over.append(element("div", "otosu-over-title", "Game over"), overScore, element("div", "otosu-over-hint", "OK: play again · Back: hub"));
-        over.hidden = true;
-
         const root = element("div", "otosu");
-        root.append(boardCanvas, side, over);
         container.append(root);
-        prepareCanvas(boardCanvas, COLUMNS, ROWS);
-        prepareCanvas(nextCanvas, LARGEST, LARGEST);
+        const boardCanvas: HTMLCanvasElement = createBoardCanvas(root);
+        const side: SidePanel = createSide(root);
+        const over: GameOver = createOver(root);
 
         const deal: () => PieceKind = createDealer();
         const newRound = (): Round => ({ board: createBoard(), piece: spawn(deal()), next: deal(), score: 0, lines: 0, over: false });
@@ -48,10 +37,7 @@ const otosu: Game = {
         const render = (): void => {
             const piece: Piece | undefined = round.over ? undefined : round.piece;
             drawBoard(boardCanvas, round.board, piece, piece && dropped(round.board, piece));
-            drawNext(nextCanvas, round.next);
-            scoreValue.textContent = String(round.score);
-            levelValue.textContent = String(level());
-            linesValue.textContent = String(round.lines);
+            side.update(round, level());
         };
 
         /** (Re)starts gravity: one row down after the current level's wait. Moving down by hand restarts it, so the piece never drops twice in a row. */
@@ -72,8 +58,7 @@ const otosu: Game = {
             round.next = deal();
             if (!fits(round.board, round.piece)) {
                 round.over = true;
-                overScore.textContent = `Score ${round.score}`;
-                over.hidden = false;
+                over.show(round.score);
             }
         };
 
@@ -121,7 +106,7 @@ const otosu: Game = {
             if (round.over) {
                 if (action === "select") {
                     round = newRound();
-                    over.hidden = true;
+                    over.hide();
                     fall();
                     render();
                 }
@@ -157,18 +142,3 @@ const otosu: Game = {
 };
 
 export default otosu;
-
-/** A new `tag` element with `className` and, optionally, its text. */
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
-    const created: HTMLElementTagNameMap[K] = document.createElement(tag);
-    created.className = className;
-    if (text !== undefined) created.textContent = text;
-    return created;
-}
-
-/** One block of the side panel: a small label ("Score") above its content (a number or the "Next" box). */
-function stat(label: string, content: HTMLElement): HTMLElement {
-    const block = element("div", "otosu-stat");
-    block.append(element("div", "otosu-label", label), content);
-    return block;
-}

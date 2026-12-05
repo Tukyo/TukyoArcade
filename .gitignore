@@ -6,6 +6,11 @@ CLAUDE.md
 node_modules/
 web/dist/
 
+# Ongaku songs: raw Ableton exports stay local; only each song's prepared build/ is committed
+# (the "build/" rule below is for Gradle, so the songs' build folders are let back in).
+raw/
+!web/src/games/ongaku/library/*/*/build/
+
 # Android / Gradle
 .gradle/
 .kotlin/

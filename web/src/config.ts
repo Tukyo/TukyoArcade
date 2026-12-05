@@ -9,7 +9,8 @@ import type { Action } from "./shared/input/types";
 
 /**
  * Which key means which action (input.keys). The arrows and Enter are what the TV remote sends the page (OK = Enter).
- * PC-only: Escape stands in for the remote's Back while there's no Kotlin shell; on the TV, Back never reaches the page.
+ * PC-only: Escape stands in for the remote's Back. On the TV, Back never reaches the page as a key; the Android app calls
+ * window.arcadeBack instead (shared/input/input.ts).
  */
 export const KEY_ACTIONS: Record<string, Action> = arcadeConfig.input.keys as Record<string, Action>;
 

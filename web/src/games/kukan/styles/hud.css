@@ -1,0 +1,62 @@
+/* The HUD (hud.ts), laid over the field: 空間 and the score top left, wave and ships top right, controls along the bottom. */
+.kukan-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.kukan-hud-left,
+.kukan-hud-right {
+    position: absolute;
+    top: 4vh;
+    display: flex;
+    gap: 4vh;
+    align-items: flex-end;
+}
+
+.kukan-hud-left {
+    left: 4vh;
+}
+
+.kukan-hud-right {
+    right: 4vh;
+    text-align: right;
+}
+
+.kukan-logo {
+    font-size: 7vh;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--kukan-text);
+    opacity: 0.85;
+}
+
+.kukan-label {
+    font-size: 1.8vh;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+.kukan-value {
+    font-size: 4.5vh;
+    font-weight: 600;
+    color: var(--kukan-accent);
+}
+
+.kukan-ships {
+    font-size: 3.5vh;
+    letter-spacing: 0.3em;
+    color: var(--kukan-text);
+}
+
+.kukan-controls {
+    position: absolute;
+    bottom: 5vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 2.6vh;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+}

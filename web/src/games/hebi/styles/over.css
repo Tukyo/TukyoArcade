@@ -1,0 +1,26 @@
+/* Game over (over.ts): a dark layer over everything, with a title, the score and what OK / Back do. */
+.hebi-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    background: var(--hebi-backdrop);
+}
+
+.hebi-over[hidden] {
+    display: none;
+}
+
+.hebi-over-title {
+    font-size: 10vh;
+    font-weight: 800;
+    color: var(--hebi-accent);
+}
+
+.hebi-over-hint {
+    font-size: 3vh;
+    opacity: 0.8;
+}

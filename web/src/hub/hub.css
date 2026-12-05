@@ -1,0 +1,154 @@
+/*
+ * The hub's tokens and layout, like each game's root.css: every color and size of the game picker lives here, scoped to
+ * .hub, so nothing leaks into the games. The look follows TTOS (the home screen it's launched from): dark page, rounded
+ * 16:9 tiles dimmed until focused, focus = full brightness + a small zoom + a glass rim.
+ */
+.hub {
+    /* Palette */
+    --hub-page-center: #1a1a26;
+    --hub-page-edge: #08080b;
+    --hub-text: #f2f2f2;
+    --hub-tile-bg: #1c1c24;
+    --hub-blank-top: #3a3550;
+    --hub-blank-bottom: #16161d;
+    --hub-shadow: rgb(0 0 0 / 55%);
+    --hub-rim-top: rgb(255 255 255 / 95%);
+    --hub-rim-bottom: rgb(255 255 255 / 30%);
+    --hub-rim-sheen: rgb(255 255 255 / 12%);
+    --hub-rim-glow: rgb(255 255 255 / 18%);
+
+    /* Sizes (vh: the TV is 1920×1080, so 1vh = 10.8px) */
+    --hub-tile-width: 36vh;
+    --hub-gap: 4vh;
+    --hub-radius: 2vh;
+    --hub-rim-width: 0.3vh;
+    --hub-title-size: 6vh;
+    --hub-title-height: 28vh;
+    --hub-caption-size: 2.8vh;
+    --hub-monogram-size: 12vh;
+
+    /* Effects */
+    --hub-dim: 0.6;
+    --hub-focus-scale: 1.08;
+    --hub-ease: cubic-bezier(0.2, 0, 0, 1);
+    --hub-motion: 120ms var(--hub-ease);
+
+    /* The hub fills the screen: the title above the grid, both centered. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7vh;
+    color: var(--hub-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--hub-page-center), var(--hub-page-edge));
+}
+
+/*
+ * The title: the Android app's banner (TUKYO GAMES). lighten keeps whichever is brighter, the image or the page, so its
+ * black background shows the page's glow through and it reads as a logo, not a box.
+ */
+.hub-title {
+    display: block;
+    height: var(--hub-title-height);
+    mix-blend-mode: lighten;
+}
+
+/* --columns is set by hub.ts from hub.columns in arcade.config.json. */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), var(--hub-tile-width));
+    gap: var(--hub-gap);
+}
+
+/* A tile = the art (16:9) with the game's name under it. The button itself is invisible; the art carries the look. */
+.hub-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6vh;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    opacity: var(--hub-dim);
+    transition: transform var(--hub-motion), opacity var(--hub-motion);
+}
+
+.hub-tile:focus {
+    outline: none;
+    opacity: 1;
+    transform: scale(var(--hub-focus-scale));
+}
+
+.hub-tile-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--hub-radius);
+    background: var(--hub-tile-bg);
+    box-shadow: 0 1.5vh 4vh var(--hub-shadow);
+}
+
+.hub-tile-banner {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* No banner yet: a soft violet gradient with the title's first letter, so it reads as a placeholder on purpose. */
+.hub-tile-blank {
+    background: linear-gradient(160deg, var(--hub-blank-top), var(--hub-blank-bottom));
+    font-size: var(--hub-monogram-size);
+    font-weight: 200;
+}
+
+/*
+ * Glass rim on focus, laid over the art (TTOS's look): ::before is a thin ring that follows the corners, bright at the top
+ * and fading toward the bottom (a gradient masked down to a ring); ::after is a soft inner glow and a faint sheen from the top.
+ */
+.hub-tile-art::before,
+.hub-tile-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--hub-motion);
+}
+
+.hub-tile-art::before {
+    padding: var(--hub-rim-width);
+    background: linear-gradient(to bottom, var(--hub-rim-top), var(--hub-rim-bottom));
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+.hub-tile-art::after {
+    background: linear-gradient(to bottom, var(--hub-rim-sheen), transparent 40%);
+    box-shadow: inset 0 0 2vh var(--hub-rim-glow);
+}
+
+.hub-tile:focus .hub-tile-art::before,
+.hub-tile:focus .hub-tile-art::after {
+    opacity: 1;
+}
+
+/* The game's name under the art: the banners show kanji, so this says which game it is. Bolder on focus. */
+.hub-tile-title {
+    font-size: var(--hub-caption-size);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: font-weight var(--hub-motion);
+}
+
+.hub-tile:focus .hub-tile-title {
+    font-weight: 700;
+}

@@ -1,0 +1,65 @@
+/*
+ * Awa's tokens and layout, like TTOS's root.css: every color and shared size lives here. draw.ts reads the field's
+ * colors and sizes (canvas painting), so they're only written once. The other style files style one component each.
+ * The look: underwater. Teal water with light rays and drifting bubbles, glossy see-through bubbles, a sandy shell
+ * launcher. Sizes without a unit are field units (the field is 640 wide); "share" = a share of a bubble's radius.
+ */
+.awa {
+    /* The page around the field: a deep-sea glow in the middle, near-black at the edges. */
+    --awa-page-center: #0a3a4f;
+    --awa-page-edge: #020b14;
+    --awa-frame: rgb(111 227 245 / 55%);
+    --awa-frame-glow: rgb(111 227 245 / 25%);
+
+    /* The water: bright teal at the surface, deep blue at the bottom; light rays (one sway takes ray-ms); drifting bubbles. */
+    --awa-water-top: #0f6e85;
+    --awa-water-bottom: #04182b;
+    --awa-ray: rgb(200 255 255 / 6%);
+    --awa-ray-ms: 9000;
+    --awa-mote: rgb(200 240 255 / 30%);
+
+    /* The ceiling band pressing down, and its bright edge. */
+    --awa-ceiling: #08283a;
+    --awa-ceiling-edge: #5fd3e6;
+
+    /* The danger line: faint normally, red and pulsing (once per pulse-ms) when bubbles get close. */
+    --awa-line: rgb(255 255 255 / 22%);
+    --awa-danger: #ff6b6b;
+    --awa-pulse-ms: 600;
+
+    /* Bubble colors. */
+    --awa-red: #ff5d73;
+    --awa-orange: #ff9f43;
+    --awa-yellow: #ffd93d;
+    --awa-green: #3ddc97;
+    --awa-blue: #4cc9ff;
+    --awa-purple: #b388ff;
+    /* Every bubble: a white shine, a darker rim (fading in from the middle), a faint symbol; gap = share it shrinks by. */
+    --awa-shine: rgb(255 255 255 / 70%);
+    --awa-rim: rgb(0 20 40 / 35%);
+    --awa-rim-fade: rgb(0 20 40 / 0%);
+    --awa-symbol: rgb(255 255 255 / 40%);
+    --awa-gap: 0.04;
+
+    /* The aiming guide's dots, the launcher's shell and barrel. */
+    --awa-guide: rgb(255 255 255 / 85%);
+    --awa-guide-size: 5;
+    --awa-launcher: #e9d8a6;
+    --awa-barrel: #9be7f0;
+
+    /* Text: pale, with aqua numbers. */
+    --awa-text: #e6fbff;
+    --awa-accent: #6fe3f5;
+    --awa-backdrop: rgb(2 12 20 / 80%);
+
+    /* The game fills the screen: the field in the middle, the side panel to its right. */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5vh;
+    color: var(--awa-text);
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(ellipse at center, var(--awa-page-center), var(--awa-page-edge));
+}

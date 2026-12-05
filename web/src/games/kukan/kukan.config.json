@@ -1,0 +1,68 @@
+{
+    "field": {
+        "width": 1600,
+        "height": 900
+    },
+    "ship": {
+        "radius": 22,
+        "nose": 1.3,
+        "wing": 0.85,
+        "notch": 0.55,
+        "thrust": 700,
+        "maxSpeed": 650,
+        "drag": 0.6,
+        "turnSpeed": 4.2,
+        "turnStart": 0.35,
+        "turnAcceleration": 14
+    },
+    "bullets": {
+        "speed": 950,
+        "lifeMs": 900,
+        "cooldownMs": 160,
+        "max": 6
+    },
+    "asteroids": {
+        "sizes": [
+            { "radius": 70, "minSpeed": 40, "maxSpeed": 90, "points": 20 },
+            { "radius": 38, "minSpeed": 70, "maxSpeed": 140, "points": 50 },
+            { "radius": 20, "minSpeed": 110, "maxSpeed": 190, "points": 100 }
+        ],
+        "maxSpin": 1,
+        "corners": 11,
+        "roughness": 0.3,
+        "craters": 3
+    },
+    "waves": {
+        "first": 4,
+        "growth": 1,
+        "max": 11,
+        "delayMs": 2000,
+        "safeDistance": 320
+    },
+    "lives": {
+        "start": 3,
+        "extraEvery": 10000,
+        "max": 6
+    },
+    "respawn": {
+        "delayMs": 1500,
+        "safeDistance": 220,
+        "shieldMs": 2500
+    },
+    "hyperspace": {
+        "cooldownMs": 3000
+    },
+    "effects": {
+        "particles": 18,
+        "particleSpeed": 260,
+        "particleLifeMs": 900,
+        "exhaustSpeed": 180,
+        "exhaustLifeMs": 350,
+        "stars": 140,
+        "starDrift": 0.04,
+        "messageMs": 1800
+    },
+    "frame": {
+        "maxStepMs": 50
+    }
+}

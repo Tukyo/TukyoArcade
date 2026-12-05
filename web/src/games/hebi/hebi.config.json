@@ -1,0 +1,20 @@
+{
+    "board": {
+        "columns": 24,
+        "rows": 18
+    },
+    "step": {
+        "startMs": 160,
+        "speedUp": 0.97,
+        "minMs": 60
+    },
+    "start": {
+        "length": 3
+    },
+    "turns": {
+        "queue": 2
+    },
+    "score": {
+        "food": 10
+    }
+}

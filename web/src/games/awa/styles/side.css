@@ -1,0 +1,33 @@
+/* The side panel (side.ts): an aqua 泡, then Score, Level and the ceiling countdown, plus the controls. */
+.awa-side {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5vh;
+    min-width: 18vw;
+}
+
+.awa-logo {
+    font-size: 14vh;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--awa-accent);
+    text-shadow: 0 0 4vh var(--awa-frame-glow);
+}
+
+.awa-label {
+    font-size: 2vh;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.awa-value {
+    font-size: 5vh;
+    font-weight: 700;
+    color: var(--awa-accent);
+}
+
+.awa-hint {
+    font-size: 2.5vh;
+    opacity: 0.8;
+}

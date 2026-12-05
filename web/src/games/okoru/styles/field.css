@@ -1,0 +1,7 @@
+/* The field canvas (draw.ts): 90% of the screen's height (width follows from its 4:3 shape), with a glowing neon frame. */
+.okoru-field {
+    display: block;
+    height: 90vh;
+    border-radius: 1.5vh;
+    box-shadow: 0 0 0 0.3vh var(--okoru-frame), 0 0 6vh var(--okoru-frame-glow);
+}
